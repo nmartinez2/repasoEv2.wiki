@@ -17,6 +17,9 @@ import java.util.Scanner;
  * Suma digitos
  * Máximo elemento vector
  * Mínimo elemento vector
+ * MCD
+ * Numero del Tarot = 1+9+7+4=21 = 2+1=3
+ * Capital, año, interes
  */
 
 public class Recursividad {
@@ -83,6 +86,29 @@ public class Recursividad {
 			System.out.print(v2[i]+" ");
 		}
 		System.out.println();
+		
+		System.out.println("MCD");
+		System.out.println("Introduzca valor de a");
+		int a = in.nextInt();
+		System.out.println("Introduzca valor de b");
+		int b = in.nextInt();
+		System.out.println("El MCD de " +a+ " y " +b+ " es igual a: " +mcd(a, b));
+		
+		System.out.println("Numero del Tarot");
+		System.out.println("Introduzca una fecha valida"); //1974
+		x = in.nextInt();
+		System.out.println("Numero del tarot "+sumaD(x));
+		System.out.println("Numero del tarot "+raizDigital(x));
+		
+		System.out.println("Capital, año, interes");
+		double i, c;
+		System.out.println("Introduzca el capital");
+		c = in.nextDouble();
+		System.out.println("Introduzca el numero de anyos");
+		x = in.nextInt();
+		System.out.println("Introduzca el interes");
+		i = in.nextDouble();
+		System.out.println("Capital acumulado "+capital(c, i, n));
 	}
 	
 	public static int sumaRecu(int n) {
@@ -243,5 +269,41 @@ public class Recursividad {
 		}
 	}
 	
+	static int mcd (int a, int b) {
+		int res;
+		if (b==0)
+			res = a;
+		else 
+			res = mcd(b, a%b);
+		return res;
+	}
 	
+	public static int sumaDig(int a) {
+		int r = 0;
+		if (a<10) 
+			r = a;
+		else 
+			r = a%10 + sumaDig(a/10);
+		return r;
+	}
+	
+	static int raizDigital(int b) {
+		int aux;
+		if (b<10)
+			aux = b;
+		else
+			aux = raizDigital(sumaDig(b));
+		return aux;
+	}
+	
+	static double capital(double c, double i, int n) {
+		double cap;
+		if (n==1)
+			cap = c + c*i/100;
+		else {
+			cap = capital(c, i, n-1);
+			cap += cap*i/100;
+		}
+		return cap;
+	}
 }

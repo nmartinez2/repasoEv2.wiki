@@ -39,7 +39,30 @@ public class Vectores {
 		int elem=in.nextInt();
 		introOrd(v, n, elem);
 		mostrar(v, v.length);
+		
+		System.out.println("Ordenación Burbuja Mejorada");
+		int [] v1 = {7, 5, 1, 2};
+		mostrar (v1, v1.length);
+		burbujaMejorada(v1, v1.length);
+		mostrar (v1, v1.length);
 	}
+	
+	//Intercambio directo con test (switch) o Burbuja mejorada
+		public static void burbujaMejorada(int []v, int n) {
+			int i, j, x;
+			boolean ordenado=false;
+			for (i=0; i<n-1 && !ordenado; i++) {
+				ordenado=true;
+				for(j=n-1; j>i; j--) {
+					if (v[j-1] > v[j]) {
+						x = v[j-1];
+						v[j-1] = v[j];
+						v[j] = x;
+						ordenado = false;
+					}
+				}
+			}
+		}
 	
 	public static void introOrd(int[] v, int n, int valor) {
 		if (n == v.length)

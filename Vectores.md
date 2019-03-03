@@ -48,21 +48,21 @@ public class Vectores {
 	}
 	
 	//Intercambio directo con test (switch) o Burbuja mejorada
-		public static void burbujaMejorada(int []v, int n) {
-			int i, j, x;
-			boolean ordenado=false;
-			for (i=0; i<n-1 && !ordenado; i++) {
-				ordenado=true;
-				for(j=n-1; j>i; j--) {
-					if (v[j-1] > v[j]) {
-						x = v[j-1];
-						v[j-1] = v[j];
-						v[j] = x;
-						ordenado = false;
-					}
+	public static void burbujaMejorada(int []v, int n) {
+		int i, j, x;
+		boolean ordenado=false;
+		for (i=0; i<n-1 && !ordenado; i++) {
+			ordenado=true;
+			for(j=n-1; j>i; j--) {
+				if (v[j-1] > v[j]) {
+					x = v[j-1];
+					v[j-1] = v[j];
+					v[j] = x;
+					ordenado = false;
 				}
 			}
 		}
+	}
 	
 	public static void introOrd(int[] v, int n, int valor) {
 		if (n == v.length)

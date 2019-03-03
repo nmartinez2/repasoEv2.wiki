@@ -1,3 +1,5 @@
 [[Multiplicación]]
 
 [[Suma]]
+
+[[Triangulo]]

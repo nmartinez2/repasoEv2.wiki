@@ -108,7 +108,7 @@ public class Recursividad {
 		x = in.nextInt();
 		System.out.println("Introduzca el interes");
 		i = in.nextDouble();
-		System.out.println("Capital acumulado "+capital(c, i, n));
+		System.out.println("Capital acumulado "+capital(c, i, x));
 	}
 	
 	public static int sumaRecu(int n) {
